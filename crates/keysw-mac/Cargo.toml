@@ -1,0 +1,19 @@
+[package]
+name = "keysw-mac"
+description = "KeySW for macOS: automatic keyboard layout switching (EN <-> UK/RU)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "keysw-mac"
+path = "src/main.rs"
+
+[dependencies]
+keysw-core = { path = "../keysw-core" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"

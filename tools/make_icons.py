@@ -8,7 +8,9 @@ import os
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-OUT = os.path.join(os.path.dirname(__file__), "..", "crates", "keysw-win", "assets")
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+OUT = os.path.join(ROOT, "crates", "keysw-win", "assets")
+MAC = os.path.join(ROOT, "crates", "keysw-mac")
 SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
 
 
@@ -53,6 +55,10 @@ def main():
         imgs = [draw(n, on) for n in SIZES]
         imgs[-1].save(os.path.join(OUT, name), sizes=[(n, n) for n in SIZES], append_images=imgs[:-1])
         imgs[-1].save(os.path.join(OUT, name.replace(".ico", ".png")))
+    # macOS: menu bar PNGs and the app icon
+    for name, on in (("keysw.png", True), ("keysw_off.png", False)):
+        draw(64, on).save(os.path.join(MAC, "assets", name))
+    draw(1024).save(os.path.join(MAC, "macos", "KeySW.icns"))
     # preview of the tray sizes
     prev = Image.new("RGBA", (200, 60), (240, 240, 240, 255))
     for i, n in enumerate((16, 24, 32)):
